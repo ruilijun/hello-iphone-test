@@ -152,7 +152,7 @@ struct RecordsView: View {
                 Text(dateRange(r))
                     .font(.system(size: 12, weight: .medium, design: .monospaced))
                     .foregroundStyle(Theme.text(scheme))
-                Text(String(r.days) + " 天 · " + String(r.days * 24 + Int(r.seconds / 3600) % 24) + " 小时")
+                Text(durationLine(r))
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.faint(scheme))
             }
@@ -170,5 +170,11 @@ struct RecordsView: View {
         let f = DateFormatter()
         f.dateFormat = "MM-dd HH:mm"
         return f.string(from: r.start) + " → " + f.string(from: r.end)
+    }
+
+    private func durationLine(_ r: StreakRecord) -> String {
+        let days = r.days
+        let hours = Int(r.seconds / 3600) % 24
+        return String(days) + " 天 " + String(hours) + " 小时"
     }
 }
