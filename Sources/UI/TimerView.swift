@@ -1,19 +1,15 @@
 import SwiftUI
 import UIKit
 
-private enum TimerConfirm: String, Identifiable {
-    case stop
-    case restart
-    var id: String { rawValue }
-}
-
 struct TimerView: View {
     @EnvironmentObject var store: StreakStore
     @Environment(\.colorScheme) var scheme
 
-    @State private var pending: TimerConfirm? = nil
+    @State private var showActions = false
+    @State private var showAdd = false
+    @State private var newName = ""
 
-    private var accent: Color { AccentPalette.color(store.settings.accentIndex) }
+    private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
 
     var body: some View {
         ZStack {
@@ -22,6 +18,7 @@ struct TimerView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
                     header
+                    trackerStrip
                     ringPanel
                     actionArea
                     summaryRow
@@ -31,17 +28,20 @@ struct TimerView: View {
                 .padding(.bottom, 34)
             }
         }
-        .alert(item: $pending) { action in
-            if action == .stop {
-                return Alert(title: Text("结束本次计时？"),
-                             message: Text(stopMessage),
-                             primaryButton: .destructive(Text("结束并记录")) { store.stop() },
-                             secondaryButton: .cancel(Text("继续坚持")))
+        .confirmationDialog("计时操作", isPresented: $showActions, titleVisibility: .visible) {
+            Button("结束并记录", role: .destructive) { store.stop() }
+            Button("重新开始", role: .destructive) { store.restart() }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text(stopMessage)
+        }
+        .alert("新建计时器", isPresented: $showAdd) {
+            TextField("名称", text: $newName)
+            Button("创建") {
+                store.addTracker(title: newName)
+                newName = ""
             }
-            return Alert(title: Text("重新开始？"),
-                         message: Text(restartMessage),
-                         primaryButton: .destructive(Text("记录并重开")) { store.restart() },
-                         secondaryButton: .cancel(Text("继续坚持")))
+            Button("取消", role: .cancel) {}
         }
     }
 
@@ -60,16 +60,12 @@ struct TimerView: View {
         return "这次坚持 " + daysText(store.elapsed) + "，结束后会记进历史。"
     }
 
-    private var restartMessage: String {
-        return "这次坚持 " + daysText(store.elapsed) + " 会先记进历史，然后从 0 重新开始。"
-    }
-
     // MARK: - 顶部
 
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(store.settings.title)
+                Text(store.current?.title ?? "计时")
                     .font(.system(size: 28, weight: .bold))
                     .foregroundStyle(Theme.text(scheme))
                 HStack(spacing: 6) {
@@ -113,6 +109,62 @@ struct TimerView: View {
             }
             .frame(width: 46, height: 46)
         }
+    }
+
+    // MARK: - 计时器切换条
+
+    private var trackerStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(store.trackers) { t in
+                    Button(action: { store.setCurrent(t) }) {
+                        VStack(spacing: 2) {
+                            Text(t.title)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(isCurrent(t) ? Color.black : Theme.text(scheme))
+                                .lineLimit(1)
+                            Text(chipDays(t))
+                                .font(.system(size: 9, design: .monospaced))
+                                .foregroundStyle(isCurrent(t) ? Color.black.opacity(0.75) : Theme.faint(scheme))
+                        }
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 7)
+                        .background(isCurrent(t)
+                                    ? GlassButtonBackground(color: accentOf(t), radius: 16)
+                                    : GlassPanel(scheme: scheme, radius: 16))
+                    }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button(role: .destructive, action: { store.removeTracker(t) }) {
+                            Label("删除", systemImage: "trash")
+                        }
+                    }
+                }
+                Button(action: { showAdd = true }) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.sub(scheme))
+                        .frame(width: 36, height: 44)
+                        .background(GlassPanel(scheme: scheme, radius: 16))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 2)
+        }
+    }
+
+    private func isCurrent(_ t: Tracker) -> Bool {
+        return t.id == (store.current?.id ?? "")
+    }
+
+    private func accentOf(_ t: Tracker) -> Color {
+        return AccentPalette.color(t.accentIndex)
+    }
+
+    private func chipDays(_ t: Tracker) -> String {
+        let d = Int(store.elapsed(t) / 86400)
+        if d > 0 { return String(d) + " 天" }
+        return "未开始"
     }
 
     // MARK: - 圆环
@@ -216,11 +268,11 @@ struct TimerView: View {
     private var actionArea: some View {
         VStack(spacing: 10) {
             if store.isRunning {
-                Button(action: { pending = .stop }) {
+                Button(action: { showActions = true }) {
                     HStack(spacing: 8) {
-                        Image(systemName: "stop.fill")
+                        Image(systemName: "square.and.pencil")
                             .font(.system(size: 14, weight: .bold))
-                        Text("结束并记录")
+                        Text("结束 / 重新开始")
                             .font(.system(size: 16, weight: .semibold))
                     }
                     .foregroundStyle(Color.white)
@@ -230,13 +282,6 @@ struct TimerView: View {
                 }
                 .buttonStyle(.plain)
 
-                Button(action: { pending = .restart }) {
-                    Text("重新开始")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(Theme.sub(scheme))
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.plain)
             } else {
                 Button(action: { store.start() }) {
                     HStack(spacing: 8) {
@@ -264,7 +309,7 @@ struct TimerView: View {
             dividerTall
             StatCell(label: "累计", value: daysShort(store.totalSeconds))
             dividerTall
-            StatCell(label: "完成次数", value: String(store.records.count) + " 次")
+            StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
         }
         .padding(.vertical, 14)
         .cardSurface(scheme)

@@ -15,36 +15,12 @@
 		080000000000000000000006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000006 /* SettingsView.swift */; };
 		080000000000000000000007 /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000007 /* PhotoPicker.swift */; };
 		080000000000000000000008 /* StreakStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000008 /* StreakStore.swift */; };
-		050000000000000000000001 /* AltForest29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000001 /* AltForest29x29@2x.png */; };
-		050000000000000000000002 /* AltForest29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000002 /* AltForest29x29@3x.png */; };
-		050000000000000000000003 /* AltForest40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000003 /* AltForest40x40@2x.png */; };
-		050000000000000000000004 /* AltForest40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000004 /* AltForest40x40@3x.png */; };
-		050000000000000000000005 /* AltForest60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000005 /* AltForest60x60@2x.png */; };
-		050000000000000000000006 /* AltForest60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000006 /* AltForest60x60@3x.png */; };
-		050000000000000000000007 /* AltMono29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000007 /* AltMono29x29@2x.png */; };
-		050000000000000000000008 /* AltMono29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000008 /* AltMono29x29@3x.png */; };
-		050000000000000000000009 /* AltMono40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000009 /* AltMono40x40@2x.png */; };
-		05000000000000000000000A /* AltMono40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000A /* AltMono40x40@3x.png */; };
-		05000000000000000000000B /* AltMono60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000B /* AltMono60x60@2x.png */; };
-		05000000000000000000000C /* AltMono60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000C /* AltMono60x60@3x.png */; };
-		05000000000000000000000D /* AltOcean29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000D /* AltOcean29x29@2x.png */; };
-		05000000000000000000000E /* AltOcean29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000E /* AltOcean29x29@3x.png */; };
-		05000000000000000000000F /* AltOcean40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000000F /* AltOcean40x40@2x.png */; };
-		050000000000000000000010 /* AltOcean40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000010 /* AltOcean40x40@3x.png */; };
-		050000000000000000000011 /* AltOcean60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000011 /* AltOcean60x60@2x.png */; };
-		050000000000000000000012 /* AltOcean60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000012 /* AltOcean60x60@3x.png */; };
-		050000000000000000000013 /* AltSunset29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000013 /* AltSunset29x29@2x.png */; };
-		050000000000000000000014 /* AltSunset29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000014 /* AltSunset29x29@3x.png */; };
-		050000000000000000000015 /* AltSunset40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000015 /* AltSunset40x40@2x.png */; };
-		050000000000000000000016 /* AltSunset40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000016 /* AltSunset40x40@3x.png */; };
-		050000000000000000000017 /* AltSunset60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000017 /* AltSunset60x60@2x.png */; };
-		050000000000000000000018 /* AltSunset60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000018 /* AltSunset60x60@3x.png */; };
-		050000000000000000000019 /* AppIcon29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000019 /* AppIcon29x29@2x.png */; };
-		05000000000000000000001A /* AppIcon29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000001A /* AppIcon29x29@3x.png */; };
-		05000000000000000000001B /* AppIcon40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000001B /* AppIcon40x40@2x.png */; };
-		05000000000000000000001C /* AppIcon40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000001C /* AppIcon40x40@3x.png */; };
-		05000000000000000000001D /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000001D /* AppIcon60x60@2x.png */; };
-		05000000000000000000001E /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 04000000000000000000001E /* AppIcon60x60@3x.png */; };
+		050000000000000000000001 /* AppIcon29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000001 /* AppIcon29x29@2x.png */; };
+		050000000000000000000002 /* AppIcon29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000002 /* AppIcon29x29@3x.png */; };
+		050000000000000000000003 /* AppIcon40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000003 /* AppIcon40x40@2x.png */; };
+		050000000000000000000004 /* AppIcon40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000004 /* AppIcon40x40@3x.png */; };
+		050000000000000000000005 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000005 /* AppIcon60x60@2x.png */; };
+		050000000000000000000006 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000006 /* AppIcon60x60@3x.png */; };
 		030000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 030000000000000000000002 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -57,36 +33,12 @@
 		020000000000000000000006 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/SettingsView.swift; sourceTree = "<group>"; };
 		020000000000000000000007 /* PhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/PhotoPicker.swift; sourceTree = "<group>"; };
 		020000000000000000000008 /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/StreakStore.swift; sourceTree = "<group>"; };
-		040000000000000000000001 /* AltForest29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest29x29@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000002 /* AltForest29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest29x29@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000003 /* AltForest40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest40x40@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000004 /* AltForest40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest40x40@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000005 /* AltForest60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest60x60@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000006 /* AltForest60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltForest60x60@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000007 /* AltMono29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono29x29@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000008 /* AltMono29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono29x29@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000009 /* AltMono40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono40x40@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000000A /* AltMono40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono40x40@3x.png"; sourceTree = "<group>"; };
-		04000000000000000000000B /* AltMono60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono60x60@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000000C /* AltMono60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltMono60x60@3x.png"; sourceTree = "<group>"; };
-		04000000000000000000000D /* AltOcean29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean29x29@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000000E /* AltOcean29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean29x29@3x.png"; sourceTree = "<group>"; };
-		04000000000000000000000F /* AltOcean40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean40x40@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000010 /* AltOcean40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean40x40@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000011 /* AltOcean60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean60x60@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000012 /* AltOcean60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltOcean60x60@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000013 /* AltSunset29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset29x29@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000014 /* AltSunset29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset29x29@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000015 /* AltSunset40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset40x40@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000016 /* AltSunset40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset40x40@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000017 /* AltSunset60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset60x60@2x.png"; sourceTree = "<group>"; };
-		040000000000000000000018 /* AltSunset60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AltSunset60x60@3x.png"; sourceTree = "<group>"; };
-		040000000000000000000019 /* AppIcon29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000001A /* AppIcon29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@3x.png"; sourceTree = "<group>"; };
-		04000000000000000000001B /* AppIcon40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon40x40@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000001C /* AppIcon40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon40x40@3x.png"; sourceTree = "<group>"; };
-		04000000000000000000001D /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon60x60@2x.png"; sourceTree = "<group>"; };
-		04000000000000000000001E /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		040000000000000000000001 /* AppIcon29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@2x.png"; sourceTree = "<group>"; };
+		040000000000000000000002 /* AppIcon29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@3x.png"; sourceTree = "<group>"; };
+		040000000000000000000003 /* AppIcon40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon40x40@2x.png"; sourceTree = "<group>"; };
+		040000000000000000000004 /* AppIcon40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon40x40@3x.png"; sourceTree = "<group>"; };
+		040000000000000000000005 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon60x60@2x.png"; sourceTree = "<group>"; };
+		040000000000000000000006 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon60x60@3x.png"; sourceTree = "<group>"; };
 		030000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		030000000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		01000000000000000000000D /* StreakTimer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StreakTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -130,36 +82,12 @@
 			children = (
 				030000000000000000000001 /* Info.plist */,
 				030000000000000000000002 /* Assets.xcassets */,
-				040000000000000000000001 /* AltForest29x29@2x.png */,
-				040000000000000000000002 /* AltForest29x29@3x.png */,
-				040000000000000000000003 /* AltForest40x40@2x.png */,
-				040000000000000000000004 /* AltForest40x40@3x.png */,
-				040000000000000000000005 /* AltForest60x60@2x.png */,
-				040000000000000000000006 /* AltForest60x60@3x.png */,
-				040000000000000000000007 /* AltMono29x29@2x.png */,
-				040000000000000000000008 /* AltMono29x29@3x.png */,
-				040000000000000000000009 /* AltMono40x40@2x.png */,
-				04000000000000000000000A /* AltMono40x40@3x.png */,
-				04000000000000000000000B /* AltMono60x60@2x.png */,
-				04000000000000000000000C /* AltMono60x60@3x.png */,
-				04000000000000000000000D /* AltOcean29x29@2x.png */,
-				04000000000000000000000E /* AltOcean29x29@3x.png */,
-				04000000000000000000000F /* AltOcean40x40@2x.png */,
-				040000000000000000000010 /* AltOcean40x40@3x.png */,
-				040000000000000000000011 /* AltOcean60x60@2x.png */,
-				040000000000000000000012 /* AltOcean60x60@3x.png */,
-				040000000000000000000013 /* AltSunset29x29@2x.png */,
-				040000000000000000000014 /* AltSunset29x29@3x.png */,
-				040000000000000000000015 /* AltSunset40x40@2x.png */,
-				040000000000000000000016 /* AltSunset40x40@3x.png */,
-				040000000000000000000017 /* AltSunset60x60@2x.png */,
-				040000000000000000000018 /* AltSunset60x60@3x.png */,
-				040000000000000000000019 /* AppIcon29x29@2x.png */,
-				04000000000000000000001A /* AppIcon29x29@3x.png */,
-				04000000000000000000001B /* AppIcon40x40@2x.png */,
-				04000000000000000000001C /* AppIcon40x40@3x.png */,
-				04000000000000000000001D /* AppIcon60x60@2x.png */,
-				04000000000000000000001E /* AppIcon60x60@3x.png */,
+				040000000000000000000001 /* AppIcon29x29@2x.png */,
+				040000000000000000000002 /* AppIcon29x29@3x.png */,
+				040000000000000000000003 /* AppIcon40x40@2x.png */,
+				040000000000000000000004 /* AppIcon40x40@3x.png */,
+				040000000000000000000005 /* AppIcon60x60@2x.png */,
+				040000000000000000000006 /* AppIcon60x60@3x.png */,
 			);
 			path = StreakTimer;
 			sourceTree = "<group>";
@@ -220,36 +148,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				030000000000000000000003 /* Assets.xcassets in Resources */,
-				050000000000000000000001 /* AltForest29x29@2x.png in Resources */,
-				050000000000000000000002 /* AltForest29x29@3x.png in Resources */,
-				050000000000000000000003 /* AltForest40x40@2x.png in Resources */,
-				050000000000000000000004 /* AltForest40x40@3x.png in Resources */,
-				050000000000000000000005 /* AltForest60x60@2x.png in Resources */,
-				050000000000000000000006 /* AltForest60x60@3x.png in Resources */,
-				050000000000000000000007 /* AltMono29x29@2x.png in Resources */,
-				050000000000000000000008 /* AltMono29x29@3x.png in Resources */,
-				050000000000000000000009 /* AltMono40x40@2x.png in Resources */,
-				05000000000000000000000A /* AltMono40x40@3x.png in Resources */,
-				05000000000000000000000B /* AltMono60x60@2x.png in Resources */,
-				05000000000000000000000C /* AltMono60x60@3x.png in Resources */,
-				05000000000000000000000D /* AltOcean29x29@2x.png in Resources */,
-				05000000000000000000000E /* AltOcean29x29@3x.png in Resources */,
-				05000000000000000000000F /* AltOcean40x40@2x.png in Resources */,
-				050000000000000000000010 /* AltOcean40x40@3x.png in Resources */,
-				050000000000000000000011 /* AltOcean60x60@2x.png in Resources */,
-				050000000000000000000012 /* AltOcean60x60@3x.png in Resources */,
-				050000000000000000000013 /* AltSunset29x29@2x.png in Resources */,
-				050000000000000000000014 /* AltSunset29x29@3x.png in Resources */,
-				050000000000000000000015 /* AltSunset40x40@2x.png in Resources */,
-				050000000000000000000016 /* AltSunset40x40@3x.png in Resources */,
-				050000000000000000000017 /* AltSunset60x60@2x.png in Resources */,
-				050000000000000000000018 /* AltSunset60x60@3x.png in Resources */,
-				050000000000000000000019 /* AppIcon29x29@2x.png in Resources */,
-				05000000000000000000001A /* AppIcon29x29@3x.png in Resources */,
-				05000000000000000000001B /* AppIcon40x40@2x.png in Resources */,
-				05000000000000000000001C /* AppIcon40x40@3x.png in Resources */,
-				05000000000000000000001D /* AppIcon60x60@2x.png in Resources */,
-				05000000000000000000001E /* AppIcon60x60@3x.png in Resources */,
+				050000000000000000000001 /* AppIcon29x29@2x.png in Resources */,
+				050000000000000000000002 /* AppIcon29x29@3x.png in Resources */,
+				050000000000000000000003 /* AppIcon40x40@2x.png in Resources */,
+				050000000000000000000004 /* AppIcon40x40@3x.png in Resources */,
+				050000000000000000000005 /* AppIcon60x60@2x.png in Resources */,
+				050000000000000000000006 /* AppIcon60x60@3x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

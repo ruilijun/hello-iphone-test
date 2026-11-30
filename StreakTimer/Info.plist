@@ -26,53 +26,6 @@
 			<false/>
 		</dict>
 	</dict>
-	<key>CFBundleAlternateIcons</key>
-	<dict>
-		<key>AltForest</key>
-		<dict>
-			<key>CFBundleIconFiles</key>
-			<array>
-				<string>AltForest60x60</string>
-				<string>AltForest40x40</string>
-				<string>AltForest29x29</string>
-			</array>
-			<key>UIPrerenderedIcon</key>
-			<false/>
-		</dict>
-		<key>AltOcean</key>
-		<dict>
-			<key>CFBundleIconFiles</key>
-			<array>
-				<string>AltOcean60x60</string>
-				<string>AltOcean40x40</string>
-				<string>AltOcean29x29</string>
-			</array>
-			<key>UIPrerenderedIcon</key>
-			<false/>
-		</dict>
-		<key>AltSunset</key>
-		<dict>
-			<key>CFBundleIconFiles</key>
-			<array>
-				<string>AltSunset60x60</string>
-				<string>AltSunset40x40</string>
-				<string>AltSunset29x29</string>
-			</array>
-			<key>UIPrerenderedIcon</key>
-			<false/>
-		</dict>
-		<key>AltMono</key>
-		<dict>
-			<key>CFBundleIconFiles</key>
-			<array>
-				<string>AltMono60x60</string>
-				<string>AltMono40x40</string>
-				<string>AltMono29x29</string>
-			</array>
-			<key>UIPrerenderedIcon</key>
-			<false/>
-		</dict>
-	</dict>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

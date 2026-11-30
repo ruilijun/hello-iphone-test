@@ -2,12 +2,6 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-private struct IconOption {
-    let name: String?
-    let image: String
-    let label: String
-}
-
 struct SettingsView: View {
     @EnvironmentObject var store: StreakStore
     @Environment(\.colorScheme) var scheme
@@ -15,18 +9,9 @@ struct SettingsView: View {
     @State private var nameText = ""
     @State private var savedHint = ""
     @State private var showPicker = false
-    @State private var iconHint = ""
     @State private var confirmClear = false
 
-    private var accent: Color { AccentPalette.color(store.settings.accentIndex) }
-
-    private let iconOptions: [IconOption] = [
-        IconOption(name: nil, image: "AppIcon60x60", label: "默认"),
-        IconOption(name: "AltForest", image: "AltForest60x60", label: "森林"),
-        IconOption(name: "AltOcean", image: "AltOcean60x60", label: "海洋"),
-        IconOption(name: "AltSunset", image: "AltSunset60x60", label: "暖阳"),
-        IconOption(name: "AltMono", image: "AltMono60x60", label: "墨黑"),
-    ]
+    private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
 
     var body: some View {
         ZStack {
@@ -38,7 +23,6 @@ struct SettingsView: View {
                     nameCard
                     colorCard
                     backgroundCard
-                    iconCard
                     startCard
                     reminderCard
                     dataCard
@@ -63,7 +47,7 @@ struct SettingsView: View {
             }
         }
         .onAppear {
-            nameText = store.settings.title
+            nameText = store.current?.title ?? ""
         }
         .alert(isPresented: $confirmClear) {
             Alert(title: Text("清空全部记录？"),
@@ -107,10 +91,8 @@ struct SettingsView: View {
     }
 
     private func saveName() {
-        let trimmed = nameText.trimmingCharacters(in: .whitespacesAndNewlines)
-        store.settings.title = trimmed.isEmpty ? "禁欲" : trimmed
-        store.saveSettings()
-        nameText = store.settings.title
+        store.renameCurrent(nameText)
+        nameText = store.current?.title ?? ""
         savedHint = "已保存"
     }
 
@@ -125,7 +107,7 @@ struct SettingsView: View {
                             Circle()
                                 .fill(AccentPalette.colors[i])
                                 .frame(width: 34, height: 34)
-                            if store.settings.accentIndex == i {
+                            if store.current?.accentIndex == i {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 13, weight: .bold))
                                     .foregroundStyle(scheme == .dark ? Color.black : Color.white)
@@ -141,8 +123,7 @@ struct SettingsView: View {
     }
 
     private func selectColor(_ index: Int) {
-        store.settings.accentIndex = index
-        store.saveSettings()
+        store.setAccent(index)
     }
 
     // MARK: - 背景
@@ -194,61 +175,6 @@ struct SettingsView: View {
         store.removeCustomImage()
     }
 
-    // MARK: - 图标
-
-    private var iconCard: some View {
-        CardBox(title: "桌面图标", icon: "app.badge", tint: accent) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 14) {
-                    ForEach(Array(iconOptions.enumerated()), id: \.offset) { _, option in
-                        iconButton(option)
-                    }
-                    Spacer(minLength: 0)
-                }
-                Text(iconHint.isEmpty ? "点一下就换成对应的桌面图标" : iconHint)
-                    .font(.system(size: 10))
-                    .foregroundStyle(Theme.faint(scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    private func iconButton(_ option: IconOption) -> some View {
-        let selected = (store.settings.iconName ?? "") == (option.name ?? "")
-        return Button(action: { switchIcon(option.name) }) {
-            VStack(spacing: 4) {
-                Image(option.image)
-                    .resizable()
-                    .frame(width: 46, height: 46)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .stroke(selected ? accent : Color.clear, lineWidth: 2))
-                Text(option.label)
-                    .font(.system(size: 9))
-                    .foregroundStyle(selected ? accent : Theme.faint(scheme))
-            }
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func switchIcon(_ name: String?) {
-        guard UIApplication.shared.supportsAlternateIcons else {
-            iconHint = "这台设备不支持更换图标"
-            return
-        }
-        UIApplication.shared.setAlternateIconName(name) { error in
-            DispatchQueue.main.async {
-                if let e = error {
-                    iconHint = "换图标失败：" + e.localizedDescription
-                } else {
-                    store.settings.iconName = name
-                    store.saveSettings()
-                    iconHint = "已切换图标"
-                }
-            }
-        }
-    }
-
     // MARK: - 开始时间
 
     private var startCard: some View {
@@ -275,7 +201,7 @@ struct SettingsView: View {
 
     private var startBinding: Binding<Date> {
         Binding(get: {
-            return store.settings.startDate ?? Date()
+            return store.current?.startDate ?? Date()
         }, set: { newValue in
             store.adjustStart(newValue)
         })
@@ -306,7 +232,7 @@ struct SettingsView: View {
             return store.settings.reminderOn
         }, set: { newValue in
             store.settings.reminderOn = newValue
-            store.saveSettings()
+            store.save()
             scheduleReminder()
         })
     }
@@ -321,7 +247,7 @@ struct SettingsView: View {
             let comps = Calendar.current.dateComponents([.hour, .minute], from: newValue)
             store.settings.reminderHour = comps.hour ?? 22
             store.settings.reminderMinute = comps.minute ?? 0
-            store.saveSettings()
+            store.save()
             scheduleReminder()
         })
     }
@@ -334,7 +260,7 @@ struct SettingsView: View {
             guard granted else {
                 DispatchQueue.main.async {
                     store.settings.reminderOn = false
-                    store.saveSettings()
+                    store.save()
                 }
                 return
             }

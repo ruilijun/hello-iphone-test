@@ -10,7 +10,7 @@ struct Rank {
     let day: Int
 }
 
-/// 按累计天数升级，和 KinTimer 的军衔阶梯一个思路
+/// 按累计天数升级的军衔阶梯
 let rankTable: [Rank] = [
     Rank(name: "列兵", day: 0),
     Rank(name: "上等兵", day: 3),
@@ -41,32 +41,56 @@ struct StreakRecord: Identifiable, Codable, Hashable {
     var days: Int { Int(seconds / 86400) }
 }
 
-// MARK: - 设置
+// MARK: - 计时器
+
+/// 一个计时器 = 一个目标。每个都有自己的名字、颜色、开始时间和历史记录。
+struct Tracker: Identifiable, Codable, Hashable {
+    var id: String = UUID().uuidString
+    var title: String
+    var accentIndex: Int
+    var startDate: Date? = nil
+    var records: [StreakRecord] = []
+
+    init(id: String = UUID().uuidString,
+         title: String = "禁欲",
+         accentIndex: Int = 0,
+         startDate: Date? = nil,
+         records: [StreakRecord] = []) {
+        self.id = id
+        self.title = title
+        self.accentIndex = accentIndex
+        self.startDate = startDate
+        self.records = records
+    }
+}
+
+// MARK: - 全局设置
 
 struct StreakSettings: Codable {
-    var title: String = "禁欲"
-    var accentIndex: Int = 0
-    var startDate: Date? = nil
+    var currentID: String = ""
     var reminderOn: Bool = false
     var reminderHour: Int = 22
     var reminderMinute: Int = 0
     var backgroundName: String? = nil
     var avatarName: String? = nil
-    var iconName: String? = nil
+}
+
+struct AppState: Codable {
+    var trackers: [Tracker] = []
+    var settings = StreakSettings()
 }
 
 // MARK: - 存储
 
 final class StreakStore: ObservableObject {
+    @Published var trackers: [Tracker] = []
     @Published var settings = StreakSettings()
-    @Published var records: [StreakRecord] = []
     @Published var now = Date()
 
     private var ticker: Timer?
     private var imageCache: [String: UIImage] = [:]
     private let docs: URL
-    private let settingsKey = "streak.settings.v1"
-    private let recordsKey = "streak.records.v1"
+    private let stateKey = "fugui.state.v1"
 
     init() {
         docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -91,111 +115,182 @@ final class StreakStore: ObservableObject {
     // MARK: 读写
 
     private func load() {
-        if let data = UserDefaults.standard.data(forKey: settingsKey),
-           let s = try? JSONDecoder().decode(StreakSettings.self, from: data) {
-            settings = s
+        if let data = UserDefaults.standard.data(forKey: stateKey),
+           let state = try? JSONDecoder().decode(AppState.self, from: data) {
+            trackers = state.trackers
+            settings = state.settings
+        } else {
+            migrateLegacy()
         }
-        if let data = UserDefaults.standard.data(forKey: recordsKey),
-           let list = try? JSONDecoder().decode([StreakRecord].self, from: data) {
-            records = list.sorted { $0.end > $1.end }
+        if trackers.isEmpty {
+            trackers = [Tracker()]
+        }
+        if !trackers.contains(where: { $0.id == settings.currentID }) {
+            settings.currentID = trackers.first?.id ?? ""
         }
     }
 
-    func saveSettings() {
-        if let data = try? JSONEncoder().encode(settings) {
-            UserDefaults.standard.set(data, forKey: settingsKey)
+    /// 1.0 版是单计时器，把老数据转成一个计时器
+    private func migrateLegacy() {
+        let defaults = UserDefaults.standard
+        var tracker = Tracker()
+        if let data = defaults.data(forKey: "streak.settings.v1"),
+           let old = try? JSONDecoder().decode(LegacySettings.self, from: data) {
+            tracker.title = old.title ?? "禁欲"
+            tracker.accentIndex = old.accentIndex ?? 0
+            tracker.startDate = old.startDate
+            settings.reminderOn = old.reminderOn ?? false
+            settings.reminderHour = old.reminderHour ?? 22
+            settings.reminderMinute = old.reminderMinute ?? 0
+            settings.backgroundName = old.backgroundName
+            settings.avatarName = old.avatarName
+        }
+        if let data = defaults.data(forKey: "streak.records.v1"),
+           let old = try? JSONDecoder().decode([StreakRecord].self, from: data) {
+            tracker.records = old.sorted { $0.end > $1.end }
+        }
+        trackers = [tracker]
+        settings.currentID = tracker.id
+        save()
+    }
+
+    func save() {
+        if let data = try? JSONEncoder().encode(AppState(trackers: trackers,
+                                                         settings: settings)) {
+            UserDefaults.standard.set(data, forKey: stateKey)
         }
     }
 
-    private func saveRecords() {
-        if let data = try? JSONEncoder().encode(records) {
-            UserDefaults.standard.set(data, forKey: recordsKey)
+    // MARK: 计时器管理
+
+    var current: Tracker? {
+        trackers.first { $0.id == settings.currentID } ?? trackers.first
+    }
+
+    var currentIndex: Int? {
+        trackers.firstIndex { $0.id == (current?.id ?? "") }
+    }
+
+    func setCurrent(_ tracker: Tracker) {
+        guard trackers.contains(where: { $0.id == tracker.id }) else { return }
+        settings.currentID = tracker.id
+        save()
+    }
+
+    func addTracker(title: String) {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tracker = Tracker(title: trimmed.isEmpty ? "新目标" : trimmed,
+                              accentIndex: trackers.count % AccentPalette.colors.count)
+        trackers.append(tracker)
+        settings.currentID = tracker.id
+        save()
+    }
+
+    func removeTracker(_ tracker: Tracker) {
+        guard trackers.count > 1 else { return }
+        trackers.removeAll { $0.id == tracker.id }
+        if settings.currentID == tracker.id {
+            settings.currentID = trackers.first?.id ?? ""
         }
+        save()
+    }
+
+    func renameCurrent(_ title: String) {
+        guard let index = currentIndex else { return }
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        trackers[index].title = trimmed.isEmpty ? trackers[index].title : trimmed
+        save()
+    }
+
+    func setAccent(_ accentIndex: Int) {
+        guard let index = currentIndex else { return }
+        trackers[index].accentIndex = accentIndex
+        save()
     }
 
     // MARK: 计时
 
-    var isRunning: Bool { settings.startDate != nil }
-
-    var elapsed: Double {
-        guard let start = settings.startDate else { return 0 }
+    func elapsed(_ tracker: Tracker?) -> Double {
+        guard let start = tracker?.startDate else { return 0 }
         return max(0, now.timeIntervalSince(start))
     }
+
+    var elapsed: Double { elapsed(current) }
 
     var dayCount: Int { Int(elapsed / 86400) }
     var hourCount: Int { Int(elapsed / 3600) % 24 }
     var minuteCount: Int { Int(elapsed / 60) % 60 }
     var secondCount: Int { Int(elapsed) % 60 }
+    var isRunning: Bool { current?.startDate != nil }
 
     func start() {
-        settings.startDate = Date()
+        guard let index = currentIndex else { return }
+        trackers[index].startDate = Date()
         now = Date()
-        saveSettings()
+        save()
     }
 
-    /// 结束本次并记录
     func stop() {
-        guard let start = settings.startDate else { return }
+        guard let index = currentIndex, let start = trackers[index].startDate else { return }
         let end = Date()
-        records.append(StreakRecord(start: start, end: end))
-        records.sort { $0.end > $1.end }
-        settings.startDate = nil
+        trackers[index].records.append(StreakRecord(start: start, end: end))
+        trackers[index].records.sort { $0.end > $1.end }
+        trackers[index].startDate = nil
         now = end
-        saveSettings()
-        saveRecords()
+        save()
     }
 
-    /// 重新开始：先记下这次，再立刻开新的
     func restart() {
         stop()
         start()
     }
 
     func adjustStart(_ date: Date) {
-        settings.startDate = date
+        guard let index = currentIndex else { return }
+        trackers[index].startDate = date
         now = Date()
-        saveSettings()
+        save()
     }
 
     func clearAll() {
-        settings.startDate = nil
-        records = []
-        saveSettings()
-        saveRecords()
+        guard let index = currentIndex else { return }
+        trackers[index].startDate = nil
+        trackers[index].records = []
+        save()
     }
 
     // MARK: 统计
 
     var bestSeconds: Double {
         var best = elapsed
-        for r in records where r.seconds > best { best = r.seconds }
+        for r in current?.records ?? [] where r.seconds > best { best = r.seconds }
         return best
     }
 
     var totalSeconds: Double {
         var total = elapsed
-        for r in records { total += r.seconds }
+        for r in current?.records ?? [] { total += r.seconds }
         return total
     }
 
     /// (当前等级, 下一等级, 到下一等级的进度 0~1)
     func rankState() -> (current: Rank, next: Rank?, progress: Double) {
         let d = elapsed / 86400
-        var current = rankTable[0]
+        var currentRank = rankTable[0]
         var next: Rank? = nil
         for r in rankTable {
             if d >= Double(r.day) {
-                current = r
+                currentRank = r
             } else {
                 next = r
                 break
             }
         }
-        guard let n = next else { return (current, nil, 1) }
-        let span = Double(n.day - current.day)
-        if span <= 0 { return (current, n, 0) }
-        let progress = (d - Double(current.day)) / span
-        return (current, n, min(max(progress, 0), 1))
+        guard let n = next else { return (currentRank, nil, 1) }
+        let span = Double(n.day - currentRank.day)
+        if span <= 0 { return (currentRank, n, 0) }
+        let progress = (d - Double(currentRank.day)) / span
+        return (currentRank, n, min(max(progress, 0), 1))
     }
 
     // MARK: 图片
@@ -212,7 +307,6 @@ final class StreakStore: ObservableObject {
         return image
     }
 
-    /// 存图前先缩到 900 像素以内，避免每秒重绘时模糊运算太慢
     func saveImage(_ image: UIImage, name: String) {
         let maxSide: CGFloat = 900
         let w = image.size.width
@@ -229,7 +323,6 @@ final class StreakStore: ObservableObject {
         }
     }
 
-    /// 存一张自定义图片：原图当头像，模糊版当背景（模糊只算一次，视图里不用再模糊）
     func saveCustomImage(_ image: UIImage) {
         saveImage(image, name: "custom.jpg")
         guard let original = loadImage("custom.jpg"),
@@ -239,17 +332,16 @@ final class StreakStore: ObservableObject {
                                         parameters: [kCIInputRadiusKey: 24])
             .cropped(to: ci.extent)
         let context = CIContext()
-        var result: UIImage? = nil
         if let out = context.createCGImage(blurred, from: ci.extent) {
-            result = UIImage(cgImage: out)
-        }
-        if let bg = result, let data = bg.jpegData(compressionQuality: 0.85) {
-            try? data.write(to: imageURL("custom_bg.jpg"), options: .atomic)
-            imageCache["custom_bg.jpg"] = bg
+            let bg = UIImage(cgImage: out)
+            if let data = bg.jpegData(compressionQuality: 0.85) {
+                try? data.write(to: imageURL("custom_bg.jpg"), options: .atomic)
+                imageCache["custom_bg.jpg"] = bg
+            }
         }
         settings.backgroundName = "custom_bg.jpg"
         settings.avatarName = "custom.jpg"
-        saveSettings()
+        save()
     }
 
     func removeCustomImage() {
@@ -259,6 +351,19 @@ final class StreakStore: ObservableObject {
         }
         settings.backgroundName = nil
         settings.avatarName = nil
-        saveSettings()
+        save()
     }
+}
+
+/// 1.0 版的设置，只为迁移
+private struct LegacySettings: Codable {
+    var title: String?
+    var accentIndex: Int?
+    var startDate: Date?
+    var reminderOn: Bool?
+    var reminderHour: Int?
+    var reminderMinute: Int?
+    var backgroundName: String?
+    var avatarName: String?
+    var iconName: String?
 }

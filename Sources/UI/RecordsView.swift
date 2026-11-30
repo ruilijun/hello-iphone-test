@@ -4,7 +4,7 @@ struct RecordsView: View {
     @EnvironmentObject var store: StreakStore
     @Environment(\.colorScheme) var scheme
 
-    private var accent: Color { AccentPalette.color(store.settings.accentIndex) }
+    private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
 
     var body: some View {
         ZStack {
@@ -31,7 +31,7 @@ struct RecordsView: View {
             verticalDivider
             StatCell(label: "累计", value: shortDays(store.totalSeconds))
             verticalDivider
-            StatCell(label: "完成次数", value: String(store.records.count) + " 次")
+            StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
         }
         .padding(.vertical, 16)
         .cardSurface(scheme)
@@ -131,14 +131,14 @@ struct RecordsView: View {
     private var historyCard: some View {
         CardBox(title: "历史记录", icon: "clock.arrow.circlepath", tint: Theme.sub(scheme)) {
             VStack(alignment: .leading, spacing: 8) {
-                if store.records.isEmpty {
+                if store.current?.records.isEmpty ?? true {
                     Text("还没有结束过一段计时。结束后会记在这里。")
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.faint(scheme))
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.vertical, 4)
                 } else {
-                    ForEach(store.records) { r in
+                    ForEach(store.current?.records ?? []) { r in
                         historyRow(r)
                     }
                 }

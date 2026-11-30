@@ -15,7 +15,7 @@ struct RootView: View {
             SettingsView()
                 .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
         }
-        .accentColor(AccentPalette.color(store.settings.accentIndex))
+        .accentColor(AccentPalette.color(store.current?.accentIndex ?? 0))
     }
 }
 
