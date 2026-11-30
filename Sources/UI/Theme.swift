@@ -61,15 +61,57 @@ extension Color {
     }
 }
 
+/// 液态玻璃面板：半透明材质 + 顶部高光 + 亮边 + 柔和投影
+struct GlassPanel: View {
+    var scheme: ColorScheme
+    var radius: CGFloat = 24
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        ZStack {
+            shape.fill(.ultraThinMaterial)
+            shape.fill(LinearGradient(
+                colors: [Color.white.opacity(scheme == .dark ? 0.18 : 0.72),
+                         Color.white.opacity(scheme == .dark ? 0.03 : 0.22)],
+                startPoint: .topLeading, endPoint: .bottomTrailing))
+            shape.fill(RadialGradient(
+                colors: [Color.white.opacity(scheme == .dark ? 0.30 : 0.55), Color.clear],
+                center: .topLeading, startRadius: 1, endRadius: 260))
+                .blendMode(.plusLighter)
+            shape.stroke(LinearGradient(
+                colors: [Color.white.opacity(0.62), Color.white.opacity(0.07)],
+                startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+        }
+        .compositingGroup()
+        .shadow(color: Color.black.opacity(scheme == .dark ? 0.45 : 0.14),
+                radius: 22, x: 0, y: 14)
+    }
+}
+
+/// 液态玻璃按钮底
+struct GlassButtonBackground: View {
+    var color: Color
+    var radius: CGFloat = 16
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        ZStack {
+            shape.fill(color.opacity(0.92))
+            shape.fill(LinearGradient(
+                colors: [Color.white.opacity(0.45), Color.white.opacity(0.02)],
+                startPoint: .top, endPoint: .bottom))
+            shape.stroke(Color.white.opacity(0.5), lineWidth: 1)
+        }
+        .shadow(color: color.opacity(0.35), radius: 18, x: 0, y: 10)
+    }
+}
+
 extension View {
-    func cardSurface(_ scheme: ColorScheme) -> some View {
+    func cardSurface(_ scheme: ColorScheme, radius: CGFloat = 24) -> some View {
         self
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(Theme.card(scheme)))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(Theme.line(scheme), lineWidth: 1))
+            .background(GlassPanel(scheme: scheme, radius: radius))
     }
 }
 

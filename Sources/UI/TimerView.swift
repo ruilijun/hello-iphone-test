@@ -17,15 +17,12 @@ struct TimerView: View {
 
     var body: some View {
         ZStack {
-            Theme.bg(scheme).ignoresSafeArea()
-            if let img = store.loadImage(store.settings.backgroundName) {
-                PhotoBackgroundView(image: img, scheme: scheme)
-            }
+            AppBackground(scheme: scheme,
+                          image: store.loadImage(store.settings.backgroundName))
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
                     header
-                    ringBlock
-                    nextRankLine
+                    ringPanel
                     actionArea
                     summaryRow
                 }
@@ -46,6 +43,17 @@ struct TimerView: View {
                          primaryButton: .destructive(Text("记录并重开")) { store.restart() },
                          secondaryButton: .cancel(Text("继续坚持")))
         }
+    }
+
+    private var ringPanel: some View {
+        VStack(spacing: 12) {
+            ringBlock
+            nextRankLine
+        }
+        .padding(.vertical, 22)
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity)
+        .background(GlassPanel(scheme: scheme, radius: 36))
     }
 
     private var stopMessage: String {
@@ -218,8 +226,7 @@ struct TimerView: View {
                     .foregroundStyle(Color.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(accent))
+                    .background(GlassButtonBackground(color: accent, radius: 18))
                 }
                 .buttonStyle(.plain)
 
@@ -241,8 +248,7 @@ struct TimerView: View {
                     .foregroundStyle(scheme == .dark ? Color.black : Color.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(accent))
+                    .background(GlassButtonBackground(color: accent, radius: 18))
                 }
                 .buttonStyle(.plain)
             }

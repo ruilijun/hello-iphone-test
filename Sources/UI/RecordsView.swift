@@ -8,7 +8,7 @@ struct RecordsView: View {
 
     var body: some View {
         ZStack {
-            Theme.bg(scheme).ignoresSafeArea()
+            AppBackground(scheme: scheme, image: nil)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
                     PageHeader(title: "记录", subtitle: "等级阶梯 · 每一次坚持")

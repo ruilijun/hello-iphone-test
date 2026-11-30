@@ -30,7 +30,8 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            Theme.bg(scheme).ignoresSafeArea()
+            AppBackground(scheme: scheme,
+                          image: store.loadImage(store.settings.backgroundName))
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
                     PageHeader(title: "设置", subtitle: "名字、颜色、背景、图标")
