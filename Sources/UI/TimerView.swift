@@ -129,9 +129,15 @@ struct TimerView: View {
                         }
                         .padding(.horizontal, 13)
                         .padding(.vertical, 7)
-                        .background(isCurrent(t)
-                                    ? GlassButtonBackground(color: accentOf(t), radius: 16)
-                                    : GlassPanel(scheme: scheme, radius: 16))
+                        .background(
+                            Group {
+                                if isCurrent(t) {
+                                    GlassButtonBackground(color: accentOf(t), radius: 16)
+                                } else {
+                                    GlassPanel(scheme: scheme, radius: 16)
+                                }
+                            }
+                        )
                     }
                     .buttonStyle(.plain)
                     .contextMenu {
