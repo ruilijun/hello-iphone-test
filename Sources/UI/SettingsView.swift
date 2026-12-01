@@ -19,7 +19,7 @@ struct SettingsView: View {
                           image: store.loadImage(store.settings.backgroundName))
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
-                    PageHeader(title: "设置", subtitle: "名字、颜色、背景、图标")
+                    PageHeader(title: "设置", subtitle: "名字、颜色、背景")
                     nameCard
                     colorCard
                     backgroundCard
