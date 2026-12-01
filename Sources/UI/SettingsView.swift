@@ -6,23 +6,17 @@ struct SettingsView: View {
     @EnvironmentObject var store: StreakStore
     @Environment(\.colorScheme) var scheme
 
-    @State private var nameText = ""
-    @State private var savedHint = ""
-    @State private var showPicker = false
     @State private var confirmClear = false
 
     private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
 
     var body: some View {
         ZStack {
-            AppBackground(scheme: scheme,
-                          image: store.loadImage(store.settings.backgroundName))
+            AppBackground(scheme: scheme)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
-                    PageHeader(title: "设置", subtitle: "名字、颜色、背景")
-                    nameCard
+                    PageHeader(title: "设置", subtitle: "颜色、开始时间、提醒")
                     colorCard
-                    backgroundCard
                     startCard
                     reminderCard
                     dataCard
@@ -31,78 +25,22 @@ struct SettingsView: View {
                 .padding(.top, 10)
                 .padding(.bottom, 34)
             }
-            .toolbar {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("完成") {
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
-                                                        to: nil, from: nil, for: nil)
-                    }
-                }
-            }
-        }
-        .sheet(isPresented: $showPicker) {
-            PhotoPicker { image in
-                store.saveCustomImage(image)
-            }
-        }
-        .onAppear {
-            nameText = store.current?.title ?? ""
         }
         .alert(isPresented: $confirmClear) {
-            Alert(title: Text("清空全部记录？"),
+            Alert(title: Text("清空当前计时器？"),
                   message: Text("当前计时和历史记录都会删除，无法恢复。"),
                   primaryButton: .destructive(Text("清空")) { store.clearAll() },
                   secondaryButton: .cancel(Text("取消")))
         }
     }
 
-    // MARK: - 名称
-
-    private var nameCard: some View {
-        CardBox(title: "名称", icon: "textformat", tint: accent) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    TextField("禁欲", text: $nameText)
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(Theme.text(scheme))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 8)
-                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                        .fill(Theme.raised(scheme)))
-                        .onChange(of: nameText) { _ in savedHint = "" }
-                    Button(action: saveName) {
-                        Text("保存")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.white)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .background(Capsule().fill(accent))
-                    }
-                    .buttonStyle(.plain)
-                }
-                if !savedHint.isEmpty {
-                    Text(savedHint)
-                        .font(.system(size: 10))
-                        .foregroundStyle(Theme.faint(scheme))
-                }
-            }
-        }
-    }
-
-    private func saveName() {
-        store.renameCurrent(nameText)
-        nameText = store.current?.title ?? ""
-        savedHint = "已保存"
-    }
-
-    // MARK: - 颜色
+    // MARK: - 主题色
 
     private var colorCard: some View {
         CardBox(title: "主题色", icon: "paintpalette", tint: accent) {
             HStack(spacing: 12) {
                 ForEach(0..<AccentPalette.colors.count, id: \.self) { i in
-                    Button(action: { selectColor(i) }) {
+                    Button(action: { store.setAccent(i) }) {
                         ZStack {
                             Circle()
                                 .fill(AccentPalette.colors[i])
@@ -120,59 +58,6 @@ struct SettingsView: View {
             }
             .padding(.vertical, 2)
         }
-    }
-
-    private func selectColor(_ index: Int) {
-        store.setAccent(index)
-    }
-
-    // MARK: - 背景
-
-    private var backgroundCard: some View {
-        CardBox(title: "背景图片", icon: "photo", tint: accent) {
-            VStack(alignment: .leading, spacing: 10) {
-                if let img = store.loadImage(store.settings.avatarName) {
-                    Image(uiImage: img)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(height: 110)
-                        .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                } else {
-                    Text("没选图片时使用纯色背景")
-                        .font(.system(size: 11))
-                        .foregroundStyle(Theme.faint(scheme))
-                }
-                HStack(spacing: 10) {
-                    Button(action: { showPicker = true }) {
-                        Text("从相册选择")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.white)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .background(Capsule().fill(accent))
-                    }
-                    .buttonStyle(.plain)
-
-                    if store.settings.avatarName != nil {
-                        Button(action: removePhoto) {
-                            Text("移除")
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Theme.sub(scheme))
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 8)
-                                .background(Capsule().fill(Theme.raised(scheme)))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    Spacer(minLength: 0)
-                }
-            }
-        }
-    }
-
-    private func removePhoto() {
-        store.removeCustomImage()
     }
 
     // MARK: - 开始时间
@@ -283,11 +168,12 @@ struct SettingsView: View {
     private var dataCard: some View {
         CardBox(title: "数据", icon: "trash", tint: Theme.sub(scheme)) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("会删除当前计时和全部历史记录。")
+                Text("会删除当前计时器的计时和历史记录，不影响其他计时器。")
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.faint(scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                 Button(action: { confirmClear = true }) {
-                    Text("清空全部记录")
+                    Text("清空当前计时器")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 16)

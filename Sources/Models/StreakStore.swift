@@ -1,7 +1,5 @@
 import Foundation
 import Combine
-import UIKit
-import CoreImage
 
 // MARK: - 等级
 
@@ -71,8 +69,6 @@ struct StreakSettings: Codable {
     var reminderOn: Bool = false
     var reminderHour: Int = 22
     var reminderMinute: Int = 0
-    var backgroundName: String? = nil
-    var avatarName: String? = nil
 }
 
 struct AppState: Codable {
@@ -88,12 +84,9 @@ final class StreakStore: ObservableObject {
     @Published var now = Date()
 
     private var ticker: Timer?
-    private var imageCache: [String: UIImage] = [:]
-    private let docs: URL
     private let stateKey = "fugui.state.v1"
 
     init() {
-        docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         load()
         startTicker()
     }
@@ -142,8 +135,6 @@ final class StreakStore: ObservableObject {
             settings.reminderOn = old.reminderOn ?? false
             settings.reminderHour = old.reminderHour ?? 22
             settings.reminderMinute = old.reminderMinute ?? 0
-            settings.backgroundName = old.backgroundName
-            settings.avatarName = old.avatarName
         }
         if let data = defaults.data(forKey: "streak.records.v1"),
            let old = try? JSONDecoder().decode([StreakRecord].self, from: data) {
@@ -293,66 +284,6 @@ final class StreakStore: ObservableObject {
         return (currentRank, n, min(max(progress, 0), 1))
     }
 
-    // MARK: 图片
-
-    func imageURL(_ name: String) -> URL {
-        return docs.appendingPathComponent(name)
-    }
-
-    func loadImage(_ name: String?) -> UIImage? {
-        guard let n = name else { return nil }
-        if let cached = imageCache[n] { return cached }
-        guard let image = UIImage(contentsOfFile: imageURL(n).path) else { return nil }
-        imageCache[n] = image
-        return image
-    }
-
-    func saveImage(_ image: UIImage, name: String) {
-        let maxSide: CGFloat = 900
-        let w = image.size.width
-        let h = image.size.height
-        let scale = min(1, maxSide / max(w, h))
-        let size = CGSize(width: w * scale, height: h * scale)
-        let renderer = UIGraphicsImageRenderer(size: size)
-        let small = renderer.image { _ in
-            image.draw(in: CGRect(origin: .zero, size: size))
-        }
-        if let data = small.jpegData(compressionQuality: 0.88) {
-            try? data.write(to: imageURL(name), options: .atomic)
-            imageCache[name] = small
-        }
-    }
-
-    func saveCustomImage(_ image: UIImage) {
-        saveImage(image, name: "custom.jpg")
-        guard let original = loadImage("custom.jpg"),
-              let cg = original.cgImage else { return }
-        let ci = CIImage(cgImage: cg)
-        let blurred = ci.applyingFilter("CIGaussianBlur",
-                                        parameters: [kCIInputRadiusKey: 24])
-            .cropped(to: ci.extent)
-        let context = CIContext()
-        if let out = context.createCGImage(blurred, from: ci.extent) {
-            let bg = UIImage(cgImage: out)
-            if let data = bg.jpegData(compressionQuality: 0.85) {
-                try? data.write(to: imageURL("custom_bg.jpg"), options: .atomic)
-                imageCache["custom_bg.jpg"] = bg
-            }
-        }
-        settings.backgroundName = "custom_bg.jpg"
-        settings.avatarName = "custom.jpg"
-        save()
-    }
-
-    func removeCustomImage() {
-        for name in ["custom.jpg", "custom_bg.jpg"] {
-            try? FileManager.default.removeItem(at: imageURL(name))
-            imageCache.removeValue(forKey: name)
-        }
-        settings.backgroundName = nil
-        settings.avatarName = nil
-        save()
-    }
 }
 
 /// 1.0 版的设置，只为迁移

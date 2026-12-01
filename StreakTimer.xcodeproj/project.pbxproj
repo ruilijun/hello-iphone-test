@@ -13,8 +13,7 @@
 		080000000000000000000004 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000004 /* TimerView.swift */; };
 		080000000000000000000005 /* RecordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000005 /* RecordsView.swift */; };
 		080000000000000000000006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000006 /* SettingsView.swift */; };
-		080000000000000000000007 /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000007 /* PhotoPicker.swift */; };
-		080000000000000000000008 /* StreakStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000008 /* StreakStore.swift */; };
+		080000000000000000000007 /* StreakStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020000000000000000000007 /* StreakStore.swift */; };
 		050000000000000000000001 /* AppIcon29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000001 /* AppIcon29x29@2x.png */; };
 		050000000000000000000002 /* AppIcon29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000002 /* AppIcon29x29@3x.png */; };
 		050000000000000000000003 /* AppIcon40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 040000000000000000000003 /* AppIcon40x40@2x.png */; };
@@ -31,8 +30,7 @@
 		020000000000000000000004 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/TimerView.swift; sourceTree = "<group>"; };
 		020000000000000000000005 /* RecordsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/RecordsView.swift; sourceTree = "<group>"; };
 		020000000000000000000006 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/SettingsView.swift; sourceTree = "<group>"; };
-		020000000000000000000007 /* PhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/UI/PhotoPicker.swift; sourceTree = "<group>"; };
-		020000000000000000000008 /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/StreakStore.swift; sourceTree = "<group>"; };
+		020000000000000000000007 /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/StreakStore.swift; sourceTree = "<group>"; };
 		040000000000000000000001 /* AppIcon29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@2x.png"; sourceTree = "<group>"; };
 		040000000000000000000002 /* AppIcon29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon29x29@3x.png"; sourceTree = "<group>"; };
 		040000000000000000000003 /* AppIcon40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icons/AppIcon40x40@2x.png"; sourceTree = "<group>"; };
@@ -71,8 +69,7 @@
 				020000000000000000000004 /* TimerView.swift */,
 				020000000000000000000005 /* RecordsView.swift */,
 				020000000000000000000006 /* SettingsView.swift */,
-				020000000000000000000007 /* PhotoPicker.swift */,
-				020000000000000000000008 /* StreakStore.swift */,
+				020000000000000000000007 /* StreakStore.swift */,
 			);
 			name = Sources;
 			sourceTree = "<group>";
@@ -170,8 +167,7 @@
 				080000000000000000000004 /* TimerView.swift in Sources */,
 				080000000000000000000005 /* RecordsView.swift in Sources */,
 				080000000000000000000006 /* SettingsView.swift in Sources */,
-				080000000000000000000007 /* PhotoPicker.swift in Sources */,
-				080000000000000000000008 /* StreakStore.swift in Sources */,
+				080000000000000000000007 /* StreakStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -213,7 +209,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fucai.fugui;
+				PRODUCT_BUNDLE_IDENTIFIER = fugui;
 				PRODUCT_NAME = StreakTimer;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";

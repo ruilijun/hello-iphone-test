@@ -13,8 +13,7 @@ struct TimerView: View {
 
     var body: some View {
         ZStack {
-            AppBackground(scheme: scheme,
-                          image: store.loadImage(store.settings.backgroundName))
+            AppBackground(scheme: scheme)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
                     header
@@ -63,23 +62,20 @@ struct TimerView: View {
     // MARK: - 顶部
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(store.current?.title ?? "计时")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundStyle(Theme.text(scheme))
-                HStack(spacing: 6) {
-                    Image(systemName: "chevron.up.seal.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(accent)
-                    Text(rankTitle)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Theme.sub(scheme))
-                }
+        VStack(alignment: .leading, spacing: 4) {
+            Text(store.current?.title ?? "计时")
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(Theme.text(scheme))
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.up.seal.fill")
+                    .font(.system(size: 10))
+                    .foregroundStyle(accent)
+                Text(rankTitle)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Theme.sub(scheme))
             }
-            Spacer(minLength: 0)
-            avatar
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 4)
     }
 
@@ -91,26 +87,6 @@ struct TimerView: View {
         return state.current.name + " · 已到顶"
     }
 
-    @ViewBuilder
-    private var avatar: some View {
-        if let img = store.loadImage(store.settings.avatarName) {
-            Image(uiImage: img)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 46, height: 46)
-                .clipShape(Circle())
-                .overlay(Circle().stroke(accent.opacity(0.5), lineWidth: 1.5))
-        } else {
-            ZStack {
-                Circle().fill(accent.opacity(0.14))
-                Image(systemName: "timer")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(accent)
-            }
-            .frame(width: 46, height: 46)
-        }
-    }
-
     // MARK: - 计时器切换条
 
     private var trackerStrip: some View {
@@ -118,17 +94,20 @@ struct TimerView: View {
             HStack(spacing: 8) {
                 ForEach(store.trackers) { t in
                     Button(action: { store.setCurrent(t) }) {
-                        VStack(spacing: 2) {
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(isCurrent(t) ? Color.black.opacity(0.75) : accentOf(t))
+                                .frame(width: 6, height: 6)
                             Text(t.title)
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(isCurrent(t) ? Color.black : Theme.text(scheme))
                                 .lineLimit(1)
                             Text(chipDays(t))
-                                .font(.system(size: 9, design: .monospaced))
-                                .foregroundStyle(isCurrent(t) ? Color.black.opacity(0.75) : Theme.faint(scheme))
+                                .font(.system(size: 10, design: .monospaced))
+                                .foregroundStyle(isCurrent(t) ? Color.black.opacity(0.7) : Theme.faint(scheme))
                         }
                         .padding(.horizontal, 13)
-                        .padding(.vertical, 7)
+                        .frame(height: 34)
                         .background(
                             Group {
                                 if isCurrent(t) {
@@ -150,13 +129,15 @@ struct TimerView: View {
                     Image(systemName: "plus")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Theme.sub(scheme))
-                        .frame(width: 36, height: 44)
-                        .background(GlassPanel(scheme: scheme, radius: 16))
+                        .frame(width: 34, height: 34)
+                        .background(GlassPanel(scheme: scheme, radius: 12))
                 }
                 .buttonStyle(.plain)
             }
             .padding(.horizontal, 2)
         }
+        .padding(8)
+        .background(GlassPanel(scheme: scheme, radius: 18))
     }
 
     private func isCurrent(_ t: Tracker) -> Bool {
