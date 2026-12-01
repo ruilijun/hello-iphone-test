@@ -209,19 +209,9 @@ struct SwipeToDeleteRow<Content: View>: View {
 
     var body: some View {
         ZStack(alignment: .trailing) {
-            Button(action: {
-                withAnimation { offset = 0; open = false }
-                onDelete()
-            }) {
-                Text("删除")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: actionWidth - 8)
-                    .frame(maxHeight: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                    .fill(Color(hex: 0xB3382F)))
-            }
-            .buttonStyle(.plain)
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(Color(hex: 0xB3382F))
+                .frame(width: actionWidth)
 
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -253,6 +243,28 @@ struct SwipeToDeleteRow<Content: View>: View {
                         }
                     }
                 }
+
+            if open {
+                Button(action: performDelete) {
+                    Text("删除")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.white)
+                        .frame(width: actionWidth - 8)
+                        .frame(maxHeight: .infinity)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                        .fill(Color(hex: 0xB3382F)))
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, 4)
+            }
         }
+    }
+
+    private func performDelete() {
+        withAnimation {
+            offset = 0
+            open = false
+        }
+        onDelete()
     }
 }

@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var confirmClear = false
 
     private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
+    private var currentName: String { store.current?.title ?? "计时" }
 
     var body: some View {
         ZStack {
@@ -27,8 +28,8 @@ struct SettingsView: View {
             }
         }
         .alert(isPresented: $confirmClear) {
-            Alert(title: Text("清空当前计时器？"),
-                  message: Text("当前计时和历史记录都会删除，无法恢复。"),
+            Alert(title: Text("清空「\(currentName)」？"),
+                  message: Text("「\(currentName)」的当前计时和全部历史记录都会删除，无法恢复。"),
                   primaryButton: .destructive(Text("清空")) { store.clearAll() },
                   secondaryButton: .cancel(Text("取消")))
         }
@@ -168,12 +169,12 @@ struct SettingsView: View {
     private var dataCard: some View {
         CardBox(title: "数据", icon: "trash", tint: Theme.sub(scheme)) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("会删除当前计时器的计时和历史记录，不影响其他计时器。")
+                Text("会删除「\(currentName)」的当前计时和全部历史记录，不影响其他计时器。")
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.faint(scheme))
                     .fixedSize(horizontal: false, vertical: true)
                 Button(action: { confirmClear = true }) {
-                    Text("清空当前计时器")
+                    Text("清空「\(currentName)」的计时")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 16)
