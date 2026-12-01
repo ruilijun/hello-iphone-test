@@ -250,6 +250,12 @@ final class StreakStore: ObservableObject {
         save()
     }
 
+    func deleteRecord(_ record: StreakRecord) {
+        guard let index = currentIndex else { return }
+        trackers[index].records.removeAll { $0.id == record.id }
+        save()
+    }
+
     // MARK: 统计
 
     var bestSeconds: Double {

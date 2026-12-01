@@ -291,14 +291,26 @@ struct TimerView: View {
     // MARK: - 汇总
 
     private var summaryRow: some View {
-        HStack(spacing: 0) {
-            StatCell(label: "最长纪录", value: daysShort(store.bestSeconds))
-            dividerTall
-            StatCell(label: "累计", value: daysShort(store.totalSeconds))
-            dividerTall
-            StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
+        VStack(spacing: 10) {
+            HStack(spacing: 5) {
+                Text("当前计时器")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Theme.faint(scheme))
+                Text(store.current?.title ?? "计时")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(accent)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 0) {
+                StatCell(label: "最长纪录", value: daysShort(store.bestSeconds))
+                dividerTall
+                StatCell(label: "累计", value: daysShort(store.totalSeconds))
+                dividerTall
+                StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
+            }
         }
-        .padding(.vertical, 14)
+        .padding(14)
         .cardSurface(scheme)
         .padding(.top, 4)
     }

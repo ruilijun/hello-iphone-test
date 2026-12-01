@@ -26,14 +26,26 @@ struct RecordsView: View {
     // MARK: - 统计
 
     private var statsCard: some View {
-        HStack(spacing: 0) {
-            StatCell(label: "最长纪录", value: shortDays(store.bestSeconds), tint: accent)
-            verticalDivider
-            StatCell(label: "累计", value: shortDays(store.totalSeconds))
-            verticalDivider
-            StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
+        VStack(spacing: 10) {
+            HStack(spacing: 5) {
+                Text("当前计时器")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Theme.faint(scheme))
+                Text(store.current?.title ?? "计时")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(accent)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 0) {
+                StatCell(label: "最长纪录", value: shortDays(store.bestSeconds), tint: accent)
+                verticalDivider
+                StatCell(label: "累计", value: shortDays(store.totalSeconds))
+                verticalDivider
+                StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
+            }
         }
-        .padding(.vertical, 16)
+        .padding(16)
         .cardSurface(scheme)
     }
 
@@ -139,7 +151,9 @@ struct RecordsView: View {
                         .padding(.vertical, 4)
                 } else {
                     ForEach(store.current?.records ?? []) { r in
-                        historyRow(r)
+                        SwipeToDeleteRow(scheme: scheme, onDelete: { store.deleteRecord(r) }) {
+                            historyRow(r)
+                        }
                     }
                 }
             }
@@ -162,8 +176,6 @@ struct RecordsView: View {
                 .foregroundStyle(accent)
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .fill(Theme.raised(scheme).opacity(0.7)))
     }
 
     private func dateRange(_ r: StreakRecord) -> String {
@@ -176,5 +188,71 @@ struct RecordsView: View {
         let days = r.days
         let hours = Int(r.seconds / 3600) % 24
         return String(days) + " 天 " + String(hours) + " 小时"
+    }
+}
+
+/// 左滑露出「删除」按钮
+struct SwipeToDeleteRow<Content: View>: View {
+    var scheme: ColorScheme
+    var onDelete: () -> Void
+    var content: Content
+
+    @State private var offset: CGFloat = 0
+    @State private var open = false
+    private let actionWidth: CGFloat = 84
+
+    init(scheme: ColorScheme, onDelete: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+        self.scheme = scheme
+        self.onDelete = onDelete
+        self.content = content()
+    }
+
+    var body: some View {
+        ZStack(alignment: .trailing) {
+            Button(action: {
+                withAnimation { offset = 0; open = false }
+                onDelete()
+            }) {
+                Text("删除")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: actionWidth - 8)
+                    .frame(maxHeight: .infinity)
+                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                    .fill(Color(hex: 0xB3382F)))
+            }
+            .buttonStyle(.plain)
+
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.raised(scheme))
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .offset(x: offset)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 15)
+                        .onChanged { value in
+                            guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                            let base = open ? -actionWidth : 0
+                            let next = base + value.translation.width
+                            offset = min(0, max(-actionWidth - 12, next))
+                        }
+                        .onEnded { value in
+                            guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                                open = offset < -actionWidth / 2
+                                offset = open ? -actionWidth : 0
+                            }
+                        }
+                )
+                .onTapGesture {
+                    if open {
+                        withAnimation {
+                            open = false
+                            offset = 0
+                        }
+                    }
+                }
+        }
     }
 }
