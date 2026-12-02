@@ -49,6 +49,13 @@ jobs:
           cd ..
           ls -la StreakTimer.ipa
 
+      - name: Upload ipa as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StreakTimer-ipa
+          path: StreakTimer.ipa
+          if-no-files-found: error
+
       - name: Upload build files
         if: always()
         run: |
