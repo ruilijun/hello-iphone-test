@@ -102,7 +102,7 @@ struct TimerView: View {
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(isCurrent(t) ? Color.black : Theme.text(scheme))
                                 .lineLimit(1)
-                            Text(chipDays(t))
+                            Text(chipStatus(t))
                                 .font(.system(size: 10, design: .monospaced))
                                 .foregroundStyle(isCurrent(t) ? Color.black.opacity(0.7) : Theme.faint(scheme))
                         }
@@ -148,10 +148,12 @@ struct TimerView: View {
         return AccentPalette.color(t.accentIndex)
     }
 
-    private func chipDays(_ t: Tracker) -> String {
+    /// 切换条上的状态：计满一天显示天数，已经开始但不足一天显示“已开始”，
+    /// 从未开始才显示“未开始”。状态取决于 startDate 是否存在，而不是累计时长。
+    private func chipStatus(_ t: Tracker) -> String {
         let d = Int(store.elapsed(t) / 86400)
         if d > 0 { return String(d) + " 天" }
-        return "未开始"
+        return t.startDate == nil ? "未开始" : "已开始"
     }
 
     // MARK: - 圆环
