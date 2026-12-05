@@ -272,7 +272,15 @@ final class StreakStore: ObservableObject {
 
     /// (当前等级, 下一等级, 到下一等级的进度 0~1)
     func rankState() -> (current: Rank, next: Rank?, progress: Double) {
-        let d = elapsed / 86400
+        guard let t = current else {
+            return (rankTable[0], rankTable.count > 1 ? rankTable[1] : nil, 0)
+        }
+        return rankState(for: t)
+    }
+
+    /// 单个计时器的等级状态：首页三环、荣誉等级卡、等级页都用它
+    func rankState(for tracker: Tracker?) -> (current: Rank, next: Rank?, progress: Double) {
+        let d = elapsed(tracker) / 86400
         var currentRank = rankTable[0]
         var next: Rank? = nil
         for r in rankTable {
@@ -288,6 +296,31 @@ final class StreakStore: ObservableObject {
         if span <= 0 { return (currentRank, n, 0) }
         let progress = (d - Double(currentRank.day)) / span
         return (currentRank, n, min(max(progress, 0), 1))
+    }
+
+    /// 该等级在阶梯里的序号（0 起）
+    func rankIndex(of rank: Rank) -> Int {
+        return rankTable.firstIndex { $0.name == rank.name && $0.day == rank.day } ?? 0
+    }
+
+    /// 到下一级还要几天（不足一天是小数）
+    func daysToNextRank(for tracker: Tracker?) -> Double? {
+        guard let next = rankState(for: tracker).next else { return nil }
+        let d = elapsed(tracker) / 86400
+        return max(0, Double(next.day) - d)
+    }
+
+    /// 某个计时器的累计时长 / 最长纪录
+    func totalSeconds(for tracker: Tracker?) -> Double {
+        var total = elapsed(tracker)
+        for r in tracker?.records ?? [] { total += r.seconds }
+        return total
+    }
+
+    func bestSeconds(for tracker: Tracker?) -> Double {
+        var best = elapsed(tracker)
+        for r in tracker?.records ?? [] where r.seconds > best { best = r.seconds }
+        return best
     }
 
 }

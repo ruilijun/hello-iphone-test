@@ -47,6 +47,11 @@ enum Theme {
         return s == .dark ? Color(hex: 0x646B77) : Color(hex: 0x9AA0A8)
     }
 
+    /// 小字用的深色强调，保证对比度
+    static func ink(_ s: ColorScheme) -> Color {
+        return s == .dark ? Color(hex: 0x8FC4F2) : Color(hex: 0x2B6CB0)
+    }
+
     static func track(_ s: ColorScheme) -> Color {
         return s == .dark ? Color(hex: 0x232833) : Color(hex: 0xE4DED3)
     }

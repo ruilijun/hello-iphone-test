@@ -2,16 +2,23 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject var store: StreakStore
+    @State private var tab: Int = 0
 
     var body: some View {
-        TabView {
-            TimerView()
+        TabView(selection: $tab) {
+            TimerView(goRank: { tab = 1 })
                 .tabItem { Label("计时", systemImage: "timer") }
+                .tag(0)
+
+            RankView()
+                .tabItem { Label("等级", systemImage: "chevron.up.seal") }
+                .tag(1)
 
             SettingsView()
                 .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
+                .tag(2)
         }
-        .accentColor(AccentPalette.color(store.current?.accentIndex ?? 0))
+        .tint(AccentPalette.color(0))
     }
 }
 
