@@ -97,7 +97,7 @@ struct RankView: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.track(scheme))
                 Capsule()
-                    .fill(LinearGradient(colors: [Color(hex: 0x7CBBF6), Color(hex: 0x4E98DC)],
+                    .fill(LinearGradient(colors: [Color(hex: 0x64B5FF), Color(hex: 0x2E86F0)],
                                          startPoint: .leading, endPoint: .trailing))
                     .frame(width: CGFloat(max(0, min(1, progress))) * geo.size.width)
             }
@@ -111,7 +111,7 @@ struct RankView: View {
         let state = store.rankState()
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
-                Image(systemName: "chevron.up.seal.fill")
+                Image(systemName: "rosette")
                     .font(.system(size: 12))
                     .foregroundStyle(accent)
                 Text("等级阶梯")

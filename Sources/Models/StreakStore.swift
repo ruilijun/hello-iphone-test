@@ -250,6 +250,16 @@ final class StreakStore: ObservableObject {
         save()
     }
 
+    /// 清空所有计时器的数据：进行中的计时停掉、记录清空，计时器本身保留
+    func resetAllData() {
+        for index in trackers.indices {
+            trackers[index].startDate = nil
+            trackers[index].records = []
+        }
+        now = Date()
+        save()
+    }
+
     func deleteRecord(_ record: StreakRecord) {
         guard let index = currentIndex else { return }
         trackers[index].records.removeAll { $0.id == record.id }

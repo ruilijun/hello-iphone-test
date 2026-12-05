@@ -11,7 +11,7 @@ struct RootView: View {
                 .tag(0)
 
             RankView()
-                .tabItem { Label("等级", systemImage: "chevron.up.seal") }
+                .tabItem { Label("等级", systemImage: "rosette") }
                 .tag(1)
 
             SettingsView()
@@ -19,6 +19,8 @@ struct RootView: View {
                 .tag(2)
         }
         .tint(AccentPalette.color(0))
+        // 只有鲜艳的白天主题：不跟随系统深色
+        .preferredColorScheme(.light)
     }
 }
 
@@ -29,10 +31,8 @@ struct AppBackground: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: scheme == .dark
-                    ? [Color(hex: 0x07080B), Color(hex: 0x141821), Color(hex: 0x08090D)]
-                    : [Color(hex: 0xFAF8F4), Color(hex: 0xE6E2DA)],
-                startPoint: .top, endPoint: .bottom)
+                colors: [Color(hex: 0xFFF3E3), Color(hex: 0xFFE9F2), Color(hex: 0xE7F1FF)],
+                startPoint: .topLeading, endPoint: .bottomTrailing)
         }
         .ignoresSafeArea()
     }

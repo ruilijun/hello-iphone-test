@@ -12,14 +12,14 @@ struct TimerView: View {
 
     /// 三个环的颜色：珊瑚 / 琥珀 / 青绿（健康三环那套）
     private let ringColors: [Color] = [
-        Color(hex: 0xFF6F61),
-        Color(hex: 0xF5A524),
-        Color(hex: 0x23B59A)
+        Color(hex: 0xFF5A47),
+        Color(hex: 0xFF9F0A),
+        Color(hex: 0x00C2A1)
     ]
     private let ringColorsLight: [Color] = [
-        Color(hex: 0xFFA38C),
-        Color(hex: 0xFFCF73),
-        Color(hex: 0x7FE0C8)
+        Color(hex: 0xFF8F7A),
+        Color(hex: 0xFFC94D),
+        Color(hex: 0x4FE3C4)
     ]
 
     private var accent: Color { AccentPalette.color(0) }
@@ -69,7 +69,7 @@ struct TimerView: View {
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Theme.text(scheme))
             HStack(spacing: 5) {
-                Image(systemName: "chevron.up.seal.fill")
+                Image(systemName: "rosette")
                     .font(.system(size: 10))
                     .foregroundStyle(accent)
                 Text(rankTitle)
@@ -209,33 +209,29 @@ struct TimerView: View {
         .frame(width: 244, height: 244)
     }
 
+    // 圆环内圈只有 ~110pt 宽：显示「最大单位大数字 + 其余单位小字」，任何时长都放得下
     private var centerBlock: some View {
         VStack(spacing: 2) {
             if store.isRunning {
-                if store.dayCount >= 1 {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(String(store.dayCount))
-                            .font(.system(size: 56, weight: .bold))
-                            .foregroundStyle(Theme.text(scheme))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
-                        Text("天")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Theme.sub(scheme))
-                            .offset(y: -6)
-                    }
-                    timeRow
-                        .padding(.top, 6)
-                } else {
-                    Text(clockText(store.elapsed))
-                        .font(.system(size: 30, weight: .semibold, design: .monospaced))
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(bigValue)
+                        .font(.system(size: 50, weight: .bold))
                         .foregroundStyle(Theme.text(scheme))
                         .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Text("不足 1 天")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Theme.faint(scheme))
-                        .padding(.top, 3)
+                        .minimumScaleFactor(0.6)
+                    Text(bigUnit)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Theme.sub(scheme))
+                        .offset(y: -4)
+                }
+                if !smallCells.isEmpty {
+                    HStack(spacing: 0) {
+                        ForEach(Array(smallCells.indices), id: \.self) { index in
+                            if index > 0 { vline }
+                            miniCell(smallCells[index])
+                        }
+                    }
+                    .padding(.top, 4)
                 }
             } else {
                 Text("还没开始")
@@ -243,35 +239,56 @@ struct TimerView: View {
                     .foregroundStyle(Theme.text(scheme))
             }
         }
-        .padding(.horizontal, 16)
+        .frame(width: 100)
     }
 
-    private var timeRow: some View {
-        HStack(spacing: 0) {
-            miniTime(String(format: "%02d", store.hourCount), "时")
-            vline
-            miniTime(String(format: "%02d", store.minuteCount), "分")
-            vline
-            miniTime(String(format: "%02d", store.secondCount), "秒")
+    private var bigValue: String {
+        if store.dayCount >= 1 { return String(store.dayCount) }
+        if store.hourCount >= 1 { return String(store.hourCount) }
+        if store.minuteCount >= 1 { return String(store.minuteCount) }
+        return String(store.secondCount)
+    }
+
+    private var bigUnit: String {
+        if store.dayCount >= 1 { return "天" }
+        if store.hourCount >= 1 { return "时" }
+        if store.minuteCount >= 1 { return "分" }
+        return "秒"
+    }
+
+    private var smallCells: [(String, String)] {
+        if store.dayCount >= 1 {
+            return [(pad2(store.hourCount), "时"), (pad2(store.minuteCount), "分"), (pad2(store.secondCount), "秒")]
         }
+        if store.hourCount >= 1 {
+            return [(pad2(store.minuteCount), "分"), (pad2(store.secondCount), "秒")]
+        }
+        if store.minuteCount >= 1 {
+            return [(pad2(store.secondCount), "秒")]
+        }
+        return []
     }
 
-    private func miniTime(_ value: String, _ label: String) -> some View {
+    private func pad2(_ v: Int) -> String {
+        return String(format: "%02d", v)
+    }
+
+    private func miniCell(_ cell: (String, String)) -> some View {
         VStack(spacing: 1) {
-            Text(value)
-                .font(.system(size: 14, weight: .semibold, design: .monospaced))
+            Text(cell.0)
+                .font(.system(size: 13, weight: .semibold, design: .monospaced))
                 .foregroundStyle(Theme.text(scheme))
-            Text(label)
+            Text(cell.1)
                 .font(.system(size: 10))
                 .foregroundStyle(Theme.faint(scheme))
         }
-        .frame(width: 34)
+        .frame(width: 28)
     }
 
     private var vline: some View {
         Rectangle()
             .fill(Theme.line(scheme))
-            .frame(width: 1, height: 18)
+            .frame(width: 1, height: 16)
     }
 
     private var legendRow: some View {
@@ -321,7 +338,7 @@ struct TimerView: View {
         return Button(action: goRank) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
-                    Image(systemName: "chevron.up.seal.fill")
+                    Image(systemName: "rosette")
                         .font(.system(size: 12))
                         .foregroundStyle(accent)
                     Text("荣誉等级")
@@ -373,7 +390,7 @@ struct TimerView: View {
                 Capsule()
                     .fill(Theme.track(scheme))
                 Capsule()
-                    .fill(LinearGradient(colors: [Color(hex: 0x7CBBF6), Color(hex: 0x4E98DC)],
+                    .fill(LinearGradient(colors: [Color(hex: 0x64B5FF), Color(hex: 0x2E86F0)],
                                          startPoint: .leading, endPoint: .trailing))
                     .frame(width: CGFloat(max(0, min(1, progress))) * geo.size.width)
             }

@@ -2,12 +2,12 @@ import SwiftUI
 
 enum AccentPalette {
     static let colors: [Color] = [
-        Color(hex: 0xE8C77E),
-        Color(hex: 0x7FC8A9),
-        Color(hex: 0x6FB3F2),
-        Color(hex: 0xB79BE8),
-        Color(hex: 0xE88B7A),
-        Color(hex: 0xD9DBE0),
+        Color(hex: 0xF7B733),
+        Color(hex: 0x21C08B),
+        Color(hex: 0x2E8BFF),
+        Color(hex: 0xA06BFF),
+        Color(hex: 0xFF6B5B),
+        Color(hex: 0xE3E6EC),
     ]
 
     static let names = ["金", "青", "蓝", "紫", "珊瑚", "银"]
@@ -19,41 +19,43 @@ enum AccentPalette {
 }
 
 enum Theme {
+    // 只有鲜艳的白天主题，跟随系统的深色不再生效（RootView 里锁了 .light）
+
     static func bg(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x0C0E13) : Color(hex: 0xF4F1EB)
+        return Color(hex: 0xFFF8F1)
     }
 
     static func card(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x16191F) : Color.white
+        return Color.white
     }
 
     static func raised(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x1F232B) : Color(hex: 0xF2EDE5)
+        return Color(hex: 0xFFF1E4)
     }
 
     static func line(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x262A33) : Color(hex: 0xE6E0D6)
+        return Color(hex: 0xEFE3EC)
     }
 
     static func text(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0xF2F3F5) : Color(hex: 0x1B1D22)
+        return Color(hex: 0x17181D)
     }
 
     static func sub(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x9AA1AC) : Color(hex: 0x6B7078)
+        return Color(hex: 0x5A6068)
     }
 
     static func faint(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x646B77) : Color(hex: 0x9AA0A8)
+        return Color(hex: 0x8F96A0)
     }
 
     /// 小字用的深色强调，保证对比度
     static func ink(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x8FC4F2) : Color(hex: 0x2B6CB0)
+        return Color(hex: 0x2563EB)
     }
 
     static func track(_ s: ColorScheme) -> Color {
-        return s == .dark ? Color(hex: 0x232833) : Color(hex: 0xE4DED3)
+        return Color(hex: 0xEDE6F0)
     }
 }
 
@@ -76,20 +78,20 @@ struct GlassPanel: View {
         ZStack {
             shape.fill(.ultraThinMaterial)
             shape.fill(LinearGradient(
-                colors: [Color.white.opacity(scheme == .dark ? 0.18 : 0.72),
-                         Color.white.opacity(scheme == .dark ? 0.03 : 0.22)],
+                colors: [Color.white.opacity(0.88),
+                         Color.white.opacity(0.34)],
                 startPoint: .topLeading, endPoint: .bottomTrailing))
             shape.fill(RadialGradient(
-                colors: [Color.white.opacity(scheme == .dark ? 0.30 : 0.55), Color.clear],
+                colors: [Color.white.opacity(0.65), Color.clear],
                 center: .topLeading, startRadius: 1, endRadius: 260))
                 .blendMode(.plusLighter)
             shape.stroke(LinearGradient(
-                colors: [Color.white.opacity(0.62), Color.white.opacity(0.07)],
+                colors: [Color.white.opacity(0.75), Color.white.opacity(0.12)],
                 startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
         }
         .compositingGroup()
-        .shadow(color: Color.black.opacity(scheme == .dark ? 0.45 : 0.14),
-                radius: 22, x: 0, y: 14)
+        .shadow(color: Color(hex: 0x9C7FA8).opacity(0.13),
+                radius: 20, x: 0, y: 12)
     }
 }
 
