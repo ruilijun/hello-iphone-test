@@ -8,9 +8,6 @@ struct RootView: View {
             TimerView()
                 .tabItem { Label("计时", systemImage: "timer") }
 
-            RecordsView()
-                .tabItem { Label("记录", systemImage: "list.bullet.rectangle") }
-
             SettingsView()
                 .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
         }
