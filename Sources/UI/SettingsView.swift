@@ -6,7 +6,6 @@ struct SettingsView: View {
     @EnvironmentObject var store: StreakStore
     @Environment(\.colorScheme) var scheme
 
-    @State private var confirmClear = false
 
     private var accent: Color { AccentPalette.color(store.current?.accentIndex ?? 0) }
     private var currentName: String { store.current?.title ?? "计时" }
@@ -16,49 +15,16 @@ struct SettingsView: View {
             AppBackground(scheme: scheme)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
-                    PageHeader(title: "设置", subtitle: "颜色、开始时间、提醒")
-                    colorCard
+                    PageHeader(title: "设置", subtitle: "开始时间、提醒")
                     startCard
                     reminderCard
-                    dataCard
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 10)
                 .padding(.bottom, 34)
             }
         }
-        .alert(isPresented: $confirmClear) {
-            Alert(title: Text("清空「\(currentName)」？"),
-                  message: Text("「\(currentName)」的当前计时和全部历史记录都会删除，无法恢复。"),
-                  primaryButton: .destructive(Text("清空")) { store.clearAll() },
-                  secondaryButton: .cancel(Text("取消")))
-        }
-    }
-
-    // MARK: - 主题色
-
-    private var colorCard: some View {
-        CardBox(title: "主题色", icon: "paintpalette", tint: accent) {
-            HStack(spacing: 12) {
-                ForEach(0..<AccentPalette.colors.count, id: \.self) { i in
-                    Button(action: { store.setAccent(i) }) {
-                        ZStack {
-                            Circle()
-                                .fill(AccentPalette.colors[i])
-                                .frame(width: 34, height: 34)
-                            if store.current?.accentIndex == i {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 13, weight: .bold))
-                                    .foregroundStyle(scheme == .dark ? Color.black : Color.white)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.vertical, 2)
-        }
+        
     }
 
     // MARK: - 开始时间
@@ -161,28 +127,6 @@ struct SettingsView: View {
             center.add(UNNotificationRequest(identifier: "daily.streak",
                                              content: content,
                                              trigger: trigger))
-        }
-    }
-
-    // MARK: - 数据
-
-    private var dataCard: some View {
-        CardBox(title: "数据", icon: "trash", tint: Theme.sub(scheme)) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("会删除「\(currentName)」的当前计时和全部历史记录，不影响其他计时器。")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Theme.faint(scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                Button(action: { confirmClear = true }) {
-                    Text("清空「\(currentName)」的计时")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(Capsule().fill(Color(hex: 0xB3382F)))
-                }
-                .buttonStyle(.plain)
-            }
         }
     }
 }

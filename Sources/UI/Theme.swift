@@ -13,8 +13,8 @@ enum AccentPalette {
     static let names = ["金", "青", "蓝", "紫", "珊瑚", "银"]
 
     static func color(_ index: Int) -> Color {
-        let safe = min(max(index, 0), colors.count - 1)
-        return colors[safe]
+        // 主题色已去掉：统一使用一种液体玻璃色
+        return colors[2]
     }
 }
 

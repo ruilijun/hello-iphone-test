@@ -20,7 +20,6 @@ struct TimerView: View {
                     trackerStrip
                     ringPanel
                     actionArea
-                    summaryRow
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
@@ -28,7 +27,7 @@ struct TimerView: View {
             }
         }
         .confirmationDialog("计时操作", isPresented: $showActions, titleVisibility: .visible) {
-            Button("结束并记录", role: .destructive) { store.stop() }
+            Button("结束计时", role: .destructive) { store.stop() }
             Button("重新开始", role: .destructive) { store.restart() }
             Button("取消", role: .cancel) {}
         } message: {
@@ -56,7 +55,7 @@ struct TimerView: View {
     }
 
     private var stopMessage: String {
-        return "这次坚持 " + daysText(store.elapsed) + "，结束后会记进历史。"
+        return "这次坚持 " + daysText(store.elapsed) + "，结束后计时将停止。"
     }
 
     // MARK: - 顶部
@@ -288,47 +287,5 @@ struct TimerView: View {
             }
         }
         .padding(.horizontal, 4)
-    }
-
-    // MARK: - 汇总
-
-    private var summaryRow: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 5) {
-                Text("当前计时器")
-                    .font(.system(size: 10))
-                    .foregroundStyle(Theme.faint(scheme))
-                Text(store.current?.title ?? "计时")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(accent)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-            }
-            HStack(spacing: 0) {
-                StatCell(label: "最长纪录", value: daysShort(store.bestSeconds))
-                dividerTall
-                StatCell(label: "累计", value: daysShort(store.totalSeconds))
-                dividerTall
-                StatCell(label: "完成次数", value: String(store.current?.records.count ?? 0) + " 次")
-            }
-        }
-        .padding(14)
-        .cardSurface(scheme)
-        .padding(.top, 4)
-    }
-
-    private var dividerTall: some View {
-        Rectangle()
-            .fill(Theme.line(scheme))
-            .frame(width: 1, height: 30)
-    }
-
-    private func daysShort(_ seconds: Double) -> String {
-        if seconds < 86400 {
-            let h = Int(seconds / 3600)
-            if h > 0 { return String(h) + " 时" }
-            return String(Int(seconds / 60)) + " 分"
-        }
-        return String(Int(seconds / 86400)) + " 天"
     }
 }
